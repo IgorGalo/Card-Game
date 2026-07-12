@@ -1,0 +1,42 @@
+
+Carta recebida
+Nome: Cavaleiro de Dragão, monstro
+Descricao: Um guerreiro de elite que domou sua própria montaria alada.
+2200 de  Ataque e 1800 de Defesa
+
+-x-x-x-x-x-x-x-x-x-x-x-x-
+
+Carta recebida
+Nome: Lâmina Relâmpago, equipamento
+Descricao: Espada encantada que adiciona o poder do trovão.
+800 de  Ataque e 200 de Defesa
+
+-x-x-x-x-x-x-x-x-x-x-x-x-
+
+Carta recebida
+Nome: Armadura de Ouro, equipamento
+Descricao: Armadura brilhante que repele ataques mágicos.
+0 de  Ataque e 1000 de Defesa
+
+-x-x-x-x-x-x-x-x-x-x-x-x-
+
+Carta recebida
+Nome: Guarda do Rei, monstro
+Descricao: Um cavaleiro de armadura pesada leal à coroa.
+1500 de  Ataque e 1700 de Defesa
+
+-x-x-x-x-x-x-x-x-x-x-x-x-
+
+Carta recebida
+Nome: Cajado Mágico, equipamento
+Descricao: Artefato místico que amplia o poder de quem o empunha.
+400 de  Ataque e 100 de Defesa
+
+-x-x-x-x-x-x-x-x-x-x-x-x-
+
+Carta recebida
+Nome: Arqueiro Élfico, monstro
+Descricao: Arqueiro com mira impecável capaz de furar armaduras.
+1000 de  Ataque e 500 de Defesa
+
+-x-x-x-x-x-x-x-x-x-x-x-x-

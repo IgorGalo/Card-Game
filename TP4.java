@@ -1,4 +1,4 @@
-package tp4;
+
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -20,7 +20,7 @@ public class TP4 {
     static int verificação = 1;
     static int verificaçãoEquipar;
 
-    //a cada 2 rodadas = 1rodada real
+    // a cada 2 rodadas = 1rodada real
     static int rodada = 0;
 
     public static void main(String[] args) {
@@ -28,13 +28,13 @@ public class TP4 {
         Jogador Jogador1 = new Jogador();
         Jogador Jogador2 = new Jogador();
 
-        File LeituraMãoJogador1 = new File("C:\\Users\\0068941\\OneDrive\\Escola\\Programação\\CartasJogador1.txt");
-        File LeituraMãoJogador2 = new File("C:\\Users\\0068941\\OneDrive\\Escola\\Programação\\CartasJogador2.txt");
+        File LeituraMãoJogador1 = new File("CartasJogador1.txt");
+        File LeituraMãoJogador2 = new File("CartasJogador2.txt");
         LeituraMãoJogador1.delete();
         LeituraMãoJogador2.delete();
 
         LeituraColeçãodeCartas(Jogador1, Jogador2);
-        //Distribuição inicial
+        // Distribuição inicial
         int x = 1;
         while (x <= 2) {
             if (x == 1) {
@@ -51,7 +51,7 @@ public class TP4 {
             x++;
         }
         int y = 1;
-    //andamento das rodadas
+        // andamento das rodadas
         while (Jogador1.getVida() > 0 && Jogador2.getVida() > 0) {
             verificaçãoEquipar = 0;
             verificação = 1;
@@ -89,16 +89,16 @@ public class TP4 {
     public static void Menu(Jogador jogador, Jogador oponente) {
         System.out.println("\n--------------------------------------------------\n");
         System.out.println("""
-                           Por favor selecione uma dentre as opcoes
-                           0- Regras
-                           1- Posicionar novo monstro no tabuleiro
-                           2- Equipar um monstro com uma carta de equipamento
-                           3- Descartar uma carta da mao
-                           4- Realizar um ataque
-                           5- Alterar o estado de um monstro (ataque/defesa)
-                           6- Consultar Cartas
-                           7- Encerrar Jogada
-                           """);
+                Por favor selecione uma dentre as opcoes
+                0- Regras
+                1- Posicionar novo monstro no tabuleiro
+                2- Equipar um monstro com uma carta de equipamento
+                3- Descartar uma carta da mao
+                4- Realizar um ataque
+                5- Alterar o estado de um monstro (ataque/defesa)
+                6- Consultar Cartas
+                7- Encerrar Jogada
+                """);
         int op = read.nextInt();
         if (op == 0) {
             System.out.println("Em andamento...");
@@ -120,7 +120,9 @@ public class TP4 {
                         if (op == 4) {
                             if (rodada > 1) {
                                 Atacar(jogador, oponente);
-                                System.out.println("Voce possui " + jogador.getVida() + " de vida,\n enquanto seu oponente possui " + oponente.getVida() + " de vida");
+                                System.out.println(
+                                        "Voce possui " + jogador.getVida() + " de vida,\n enquanto seu oponente possui "
+                                                + oponente.getVida() + " de vida");
                             } else {
                                 System.out.println("Os ataques so podem ser efetuados a partir da segunda rodada");
                             }
@@ -129,11 +131,13 @@ public class TP4 {
                                 AlterarEstado(jogador);
                             } else {
                                 if (op == 6) {
-                                    System.out.println("Deseja consultar todas as suas cartas(1), ou as cartas posicionadas por seu adversario(2)?");
+                                    System.out.println(
+                                            "Deseja consultar todas as suas cartas(1), ou as cartas posicionadas por seu adversario(2)?");
                                     int resposta = read.nextInt();
                                     if (resposta == 1) {
                                         for (int i = 0; i < jogador.getMão().size(); i++) {
-                                            System.out.println("\nNome: " + jogador.getMão().get(i).getNome() + ", " + jogador.getMão().get(i).getTipo());
+                                            System.out.println("\nNome: " + jogador.getMão().get(i).getNome() + ", "
+                                                    + jogador.getMão().get(i).getTipo());
                                             System.out.println("Ataque: " + jogador.getMão().get(i).getAtaque());
                                             System.out.println("Defesa: " + jogador.getMão().get(i).getDefesa());
                                             if (jogador.getMão().get(i).isPosição() == true) {
@@ -148,7 +152,8 @@ public class TP4 {
                                             }
                                             if (jogador.getMão().get(i).getTipo().equalsIgnoreCase("monstro")) {
                                                 if (!jogador.getMão().get(i).getEquipamento().equalsIgnoreCase("")) {
-                                                    System.out.println("O monstro encontra-se equipado com " + jogador.getMão().get(i).getEquipamento());
+                                                    System.out.println("O monstro encontra-se equipado com "
+                                                            + jogador.getMão().get(i).getEquipamento());
                                                 }
                                             }
                                         }
@@ -159,13 +164,16 @@ public class TP4 {
                                                 if (oponente.getMão().get(i).isPosição() == true) {
                                                     System.out.print(oponente.getMão().get(i).getNome() + " ");
                                                     if (oponente.getMão().get(i).isEstado() == true) {
-                                                        System.out.println("com " + oponente.getMão().get(i).getAtaque() + " de ataque");
+                                                        System.out.println("com " + oponente.getMão().get(i).getAtaque()
+                                                                + " de ataque");
                                                     } else {
-                                                        System.out.println("com " + oponente.getMão().get(i).getDefesa() + " de defesa");
+                                                        System.out.println("com " + oponente.getMão().get(i).getDefesa()
+                                                                + " de defesa");
                                                     }
                                                 }
                                             }
-                                            System.out.println("Seu oponente possui " + oponente.getVida() + " de vida");
+                                            System.out
+                                                    .println("Seu oponente possui " + oponente.getVida() + " de vida");
                                         } else {
                                             System.out.println("Insira uma opcao valida");
                                         }
@@ -188,12 +196,12 @@ public class TP4 {
     }
 
     public static void LeituraColeçãodeCartas(Jogador J1, Jogador J2) {
-        File arquivoCartas = new File("C:\\Users\\0068941\\OneDrive\\Escola\\Programação\\cartas.csv");
+        File arquivoCartas = new File("cartas.csv");
 
         if (arquivoCartas.exists() && arquivoCartas.canRead()) {
 
-            //SEI que o arquivo existe e eu posso ler!!!
-            //vamos marcar o arquivo como LEITURA
+            // SEI que o arquivo existe e eu posso ler!!!
+            // vamos marcar o arquivo como LEITURA
             try {
                 FileReader marcaLeitura = new FileReader(arquivoCartas);
 
@@ -201,14 +209,14 @@ public class TP4 {
 
                 String linha;
 
-                //procedimento para "ler" todas as linhas do arquivo
+                // procedimento para "ler" todas as linhas do arquivo
                 do {
-                    //ler uma linha do arquivo
+                    // ler uma linha do arquivo
                     linha = buffLeitura.readLine();
 
-                    //não vamos processar a última linha (que é IGUAL a null)
+                    // não vamos processar a última linha (que é IGUAL a null)
                     if (linha != null) {
-                        //aqui vamos separar os dados por ","
+                        // aqui vamos separar os dados por ","
                         String dadosLinha[] = linha.split(",");
 
                         if (dadosLinha.length == 5) {
@@ -240,10 +248,10 @@ public class TP4 {
 
         if (jogador.getMão().size() <= 10) {
             try {
-                //aqui marcamos junto ao S.O.
+                // aqui marcamos junto ao S.O.
                 FileWriter marcaEscrita = new FileWriter(arquivo, true);
 
-                //otim. de escrita dos dados em arquivo
+                // otim. de escrita dos dados em arquivo
                 BufferedWriter bufEscrita = new BufferedWriter(marcaEscrita);
 
                 int númeroDaCarta = 1;
@@ -270,15 +278,18 @@ public class TP4 {
                                 meuBanco.deletaCarta(i);
                             }
                         }
-                        bufEscrita.write("\nCarta recebida\nNome: " + cartaAleatória.getNome() + ", " + cartaAleatória.getTipo() + "\nDescricao: " + cartaAleatória.getDesc() + "\n" + cartaAleatória.getAtaque() + " de  Ataque e " + cartaAleatória.getDefesa() + " de Defesa" + "\n");
+                        bufEscrita.write(
+                                "\nCarta recebida\nNome: " + cartaAleatória.getNome() + ", " + cartaAleatória.getTipo()
+                                        + "\nDescricao: " + cartaAleatória.getDesc() + "\n" + cartaAleatória.getAtaque()
+                                        + " de  Ataque e " + cartaAleatória.getDefesa() + " de Defesa" + "\n");
                         bufEscrita.write("\n-x-x-x-x-x-x-x-x-x-x-x-x-\n");
                         númeroDaCarta++;
                     }
                 }
-                //OBRIGO que o buffer seja "descarregado"
+                // OBRIGO que o buffer seja "descarregado"
                 bufEscrita.flush();
 
-                //liberando a marca de escrita
+                // liberando a marca de escrita
                 bufEscrita.close();
 
             } catch (IOException ex) {
@@ -294,13 +305,13 @@ public class TP4 {
                 String linha;
                 int númerodaLinha = 0;
 
-                //procedimento para "ler" todas as linhas do arquivo
+                // procedimento para "ler" todas as linhas do arquivo
                 if (rodada < 2) {
                     do {
-                        //ler uma linha do arquivo
+                        // ler uma linha do arquivo
                         linha = buffLeitura.readLine();
 
-                        //não vamos processar a última linha (que é IGUAL a null)
+                        // não vamos processar a última linha (que é IGUAL a null)
                         if (linha != null) {
                             númerodaLinha++;
                             System.out.println(linha);
@@ -312,7 +323,11 @@ public class TP4 {
                 } else {
                     int contagemCartas = jogador.getMão().size();
                     contagemCartas--;
-                    System.out.println("Carta recebida\nNome: " + jogador.getMão().get(contagemCartas).getNome() + ", " + jogador.getMão().get(contagemCartas).getTipo() + "\nDescrição: " + jogador.getMão().get(contagemCartas).getDesc() + "\n" + jogador.getMão().get(contagemCartas).getAtaque() + " de  Ataque e " + jogador.getMão().get(contagemCartas).getDefesa() + " de Defesa" + "\n");
+                    System.out.println("Carta recebida\nNome: " + jogador.getMão().get(contagemCartas).getNome() + ", "
+                            + jogador.getMão().get(contagemCartas).getTipo() + "\nDescrição: "
+                            + jogador.getMão().get(contagemCartas).getDesc() + "\n"
+                            + jogador.getMão().get(contagemCartas).getAtaque() + " de  Ataque e "
+                            + jogador.getMão().get(contagemCartas).getDefesa() + " de Defesa" + "\n");
                 }
 
             } catch (FileNotFoundException ex) {
@@ -324,7 +339,8 @@ public class TP4 {
             } catch (InterruptedException ex) {
                 System.out.println("ERRO");
             }
-            System.out.println("Foi disponibilizado em anexo documentos com todas as cartas de ambos os jogadores separadamente");
+            System.out.println(
+                    "Foi disponibilizado em anexo documentos com todas as cartas de ambos os jogadores separadamente");
         } else {
             System.out.println("Numero maximo de cartas atingido");
         }
@@ -345,7 +361,8 @@ public class TP4 {
         if (cartasPosicionadas < 5) {
             System.out.println("Seus monstros ainda nao posicionados sao: ");
             for (int i = 0; i < jogador.getMão().size(); i++) {
-                if (jogador.getMão().get(i).getTipo().equalsIgnoreCase("monstro") && jogador.getMão().get(i).isPosição() == false) {
+                if (jogador.getMão().get(i).getTipo().equalsIgnoreCase("monstro")
+                        && jogador.getMão().get(i).isPosição() == false) {
 
                     System.out.println((i + 1) + "- " + jogador.getMão().get(i).getNome());
                 }
@@ -361,7 +378,8 @@ public class TP4 {
                         System.out.println(jogador.getMão().get(resposta).getNome() + " já esta posicionado");
                     } else {
                         if (jogador.getMão().get(resposta).getTipo().equalsIgnoreCase("equipamento")) {
-                            System.out.println(jogador.getMão().get(resposta).getNome() + " é um equipamento, apenas monstros podem ser posicionados");
+                            System.out.println(jogador.getMão().get(resposta).getNome()
+                                    + " é um equipamento, apenas monstros podem ser posicionados");
                         } else {
                             jogador.getMão().get(resposta).setPosição(true);
 
@@ -420,7 +438,10 @@ public class TP4 {
                             int monstroEquipado = read.nextInt() - 1;
                             if (monstroEquipado <= jogador.getMão().size()) {
                                 if (jogador.getMão().get(monstroEquipado).getTipo().equalsIgnoreCase("monstro")) {
-                                    jogador.getMão().get(monstroEquipado).setEquipamento(jogador.getMão().get(resposta).getAtaque(), jogador.getMão().get(resposta).getDefesa(), jogador.getMão().get(resposta).getNome());
+                                    jogador.getMão().get(monstroEquipado).setEquipamento(
+                                            jogador.getMão().get(resposta).getAtaque(),
+                                            jogador.getMão().get(resposta).getDefesa(),
+                                            jogador.getMão().get(resposta).getNome());
                                     jogador.getMão().removeElementAt(resposta);
                                     System.out.println("Equipado");
                                 } else {
@@ -465,18 +486,22 @@ public class TP4 {
         System.out.println("Apenas monstros posicionados em modo de ataque podem atacar");
         System.out.println("Seus monstros em posicao de ataque são: \n");
         for (int i = 0; i < jogador.getMão().size(); i++) {
-            if (jogador.getMão().get(i).getTipo().equalsIgnoreCase("monstro") && jogador.getMão().get(i).isPosição() == true) {
-                System.out.println((i + 1) + "- " + jogador.getMão().get(i).getNome() + ", " + jogador.getMão().get(i).getAtaque() + " de ataque");
+            if (jogador.getMão().get(i).getTipo().equalsIgnoreCase("monstro")
+                    && jogador.getMão().get(i).isPosição() == true) {
+                System.out.println((i + 1) + "- " + jogador.getMão().get(i).getNome() + ", "
+                        + jogador.getMão().get(i).getAtaque() + " de ataque");
             } else {
                 if (jogador.getMão().get(i).isEstado() == true) {
-                    System.out.println((i + 1) + "- " + jogador.getMão().get(i).getNome() + ", " + jogador.getMão().get(i).getDefesa() + " de defesa");
+                    System.out.println((i + 1) + "- " + jogador.getMão().get(i).getNome() + ", "
+                            + jogador.getMão().get(i).getDefesa() + " de defesa");
                 }
             }
         }
         System.out.println("Qual carta deseja utilizar para o ataque?");
         int cartaAtacante = read.nextInt() - 1;
         int MonstrosAdversários = 0;
-        if (cartaAtacante <= jogador.getMão().size() && cartaAtacante >= 0 && jogador.getMão().get(cartaAtacante).getAtqueEfetuado() == 0) {
+        if (cartaAtacante <= jogador.getMão().size() && cartaAtacante >= 0
+                && jogador.getMão().get(cartaAtacante).getAtqueEfetuado() == 0) {
             for (int i = 0; i < oponente.getMão().size(); i++) {
                 if (oponente.getMão().get(i).isPosição() == true) {
                     MonstrosAdversários++;
@@ -485,43 +510,59 @@ public class TP4 {
             if (MonstrosAdversários > 0) {
                 System.out.println("Qual das cartas adversarias deseja atacar?");
                 for (int i = 0; i < oponente.getMão().size(); i++) {
-                    if (oponente.getMão().get(i).getTipo().equalsIgnoreCase("monstro") && oponente.getMão().get(i).isPosição() == true) {
+                    if (oponente.getMão().get(i).getTipo().equalsIgnoreCase("monstro")
+                            && oponente.getMão().get(i).isPosição() == true) {
                         if (oponente.getMão().get(i).isEstado() == true) {
-                            System.out.println((i + 1) + "- " + oponente.getMão().get(i).getNome() + ", " + oponente.getMão().get(i).getAtaque() + " pontos (posicionado em ataque)");
+                            System.out.println((i + 1) + "- " + oponente.getMão().get(i).getNome() + ", "
+                                    + oponente.getMão().get(i).getAtaque() + " pontos (posicionado em ataque)");
                         } else {
-                            System.out.println((i + 1) + "- " + oponente.getMão().get(i).getNome() + ", " + oponente.getMão().get(i).getDefesa() + " pontos (posicionado em defesa)");
+                            System.out.println((i + 1) + "- " + oponente.getMão().get(i).getNome() + ", "
+                                    + oponente.getMão().get(i).getDefesa() + " pontos (posicionado em defesa)");
                         }
                     }
                 }
                 int cartaAtacada = read.nextInt() - 1;
                 if (cartaAtacada <= oponente.getMão().size() && cartaAtacada >= 0) {
                     if (oponente.getMão().get(cartaAtacada).isEstado() == true) {
-                        if (jogador.getMão().get(cartaAtacante).getAtaque() > oponente.getMão().get(cartaAtacada).getAtaque()) {
-                            int Dano = jogador.getMão().get(cartaAtacante).getAtaque() - oponente.getMão().get(cartaAtacada).getAtaque();
+                        if (jogador.getMão().get(cartaAtacante).getAtaque() > oponente.getMão().get(cartaAtacada)
+                                .getAtaque()) {
+                            int Dano = jogador.getMão().get(cartaAtacante).getAtaque()
+                                    - oponente.getMão().get(cartaAtacada).getAtaque();
                             oponente.setVida(oponente.getVida() - Dano);
                         } else {
-                            if (jogador.getMão().get(cartaAtacante).getAtaque() < oponente.getMão().get(cartaAtacada).getAtaque()) {
-                                int Dano = oponente.getMão().get(cartaAtacada).getAtaque() - jogador.getMão().get(cartaAtacante).getAtaque();
+                            if (jogador.getMão().get(cartaAtacante).getAtaque() < oponente.getMão().get(cartaAtacada)
+                                    .getAtaque()) {
+                                int Dano = oponente.getMão().get(cartaAtacada).getAtaque()
+                                        - jogador.getMão().get(cartaAtacante).getAtaque();
                                 jogador.setVida(jogador.getVida() - Dano);
                             } else {
-                                if (jogador.getMão().get(cartaAtacante).getAtaque() == oponente.getMão().get(cartaAtacada).getAtaque()) {
+                                if (jogador.getMão().get(cartaAtacante).getAtaque() == oponente.getMão()
+                                        .get(cartaAtacada).getAtaque()) {
                                     System.out.println("Ambos possuem os mesmos pontos de ataque, logo nada acontece");
                                 }
                             }
                         }
                         System.out.println("Ataque efetuado");
-                        jogador.getMão().get(cartaAtacante).setAtqueEfetuado(jogador.getMão().get(cartaAtacante).getAtqueEfetuado() + 1);
+                        jogador.getMão().get(cartaAtacante)
+                                .setAtqueEfetuado(jogador.getMão().get(cartaAtacante).getAtqueEfetuado() + 1);
                     } else {
                         if (oponente.getMão().get(cartaAtacada).isEstado() == false) {
-                            if (jogador.getMão().get(cartaAtacante).getAtaque() > oponente.getMão().get(cartaAtacada).getDefesa()) {
-                                System.out.println("O(a) " + oponente.getMão().get(cartaAtacada).getNome() + " do oponente foi eliminado(a)");
+                            if (jogador.getMão().get(cartaAtacante).getAtaque() > oponente.getMão().get(cartaAtacada)
+                                    .getDefesa()) {
+                                System.out.println("O(a) " + oponente.getMão().get(cartaAtacada).getNome()
+                                        + " do oponente foi eliminado(a)");
                                 oponente.getMão().removeElementAt(cartaAtacada);
-                                //System.out.println("Voce infilngiu "+Dano+" de Dano na vida do seu oponente");
-                                //oponente.setVida(oponente.getVida()-Dano);
+                                // System.out.println("Voce infilngiu "+Dano+" de Dano na vida do seu
+                                // oponente");
+                                // oponente.setVida(oponente.getVida()-Dano);
                             } else {
-                                if (jogador.getMão().get(cartaAtacante).getAtaque() < oponente.getMão().get(cartaAtacada).getDefesa()) {
-                                    int Dano = oponente.getMão().get(cartaAtacada).getDefesa() - jogador.getMão().get(cartaAtacante).getAtaque();
-                                    System.out.println("Como a defesa do adversario era maior que seu ataque, voce recebeu " + Dano + " de dano");
+                                if (jogador.getMão().get(cartaAtacante).getAtaque() < oponente.getMão()
+                                        .get(cartaAtacada).getDefesa()) {
+                                    int Dano = oponente.getMão().get(cartaAtacada).getDefesa()
+                                            - jogador.getMão().get(cartaAtacante).getAtaque();
+                                    System.out.println(
+                                            "Como a defesa do adversario era maior que seu ataque, voce recebeu " + Dano
+                                                    + " de dano");
                                     jogador.setVida(jogador.getVida() - Dano);
                                 }
                             }
@@ -530,7 +571,8 @@ public class TP4 {
                     }
                 }
             } else {
-                System.out.println("Uma vez que nao ha monstros adversarios posicionados, o ataque sera diretamente ao adversario");
+                System.out.println(
+                        "Uma vez que nao ha monstros adversarios posicionados, o ataque sera diretamente ao adversario");
                 oponente.setVida(oponente.getVida() - jogador.getMão().get(cartaAtacante).getAtaque());
             }
         } else {
@@ -546,7 +588,8 @@ public class TP4 {
         int monstrosPosicionados = 0;
         System.out.println("Seus monstros posicionados são: \n");
         for (int i = 0; i < jogador.getMão().size(); i++) {
-            if (jogador.getMão().get(i).getTipo().equalsIgnoreCase("monstro") && jogador.getMão().get(i).isPosição() == true) {
+            if (jogador.getMão().get(i).getTipo().equalsIgnoreCase("monstro")
+                    && jogador.getMão().get(i).isPosição() == true) {
                 String estado;
                 if (jogador.getMão().get(i).isEstado() == true) {
                     estado = "ataque";

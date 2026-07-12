@@ -1,0 +1,49 @@
+
+Carta recebida
+Nome: Dragão Bebê, monstro
+Descricao: Um filhote de dragão com grande potencial oculto.
+1200 de  Ataque e 800 de Defesa
+
+-x-x-x-x-x-x-x-x-x-x-x-x-
+
+Carta recebida
+Nome: Espada Larga, equipamento
+Descricao: Uma pesada espada de duas mãos forjada por anões.
+500 de  Ataque e 0 de Defesa
+
+-x-x-x-x-x-x-x-x-x-x-x-x-
+
+Carta recebida
+Nome: Golem de Pedra, monstro
+Descricao: Uma criatura massiva e lenta feita de rocha pura.
+1300 de  Ataque e 2000 de Defesa
+
+-x-x-x-x-x-x-x-x-x-x-x-x-
+
+Carta recebida
+Nome: Dragão Negro de Olhos Vermelhos, monstro
+Descricao: Um dragão feroz de chamas negras.
+2400 de  Ataque e 2000 de Defesa
+
+-x-x-x-x-x-x-x-x-x-x-x-x-
+
+Carta recebida
+Nome: Cavaleiro das Trevas, monstro
+Descricao: Um cavaleiro corrompido pelas sombras.
+2000 de  Ataque e 1500 de Defesa
+
+-x-x-x-x-x-x-x-x-x-x-x-x-
+
+Carta recebida
+Nome: Mago Negro, monstro
+Descricao: O mago supremo em termos de ataque e defesa.
+2500 de  Ataque e 2100 de Defesa
+
+-x-x-x-x-x-x-x-x-x-x-x-x-
+
+Carta recebida
+Nome: Cavaleiro Sem Cabeça, monstro
+Descricao: Um espírito vingativo em eterna busca de batalha.
+1450 de  Ataque e 1000 de Defesa
+
+-x-x-x-x-x-x-x-x-x-x-x-x-
